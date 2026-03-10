@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walmart Shopping Rewards — Claim Up To $700</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f0f4f8;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+  }
+
+  .page-wrapper {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    background: #ffffff;
+    min-height: 100vh;
+    box-shadow: 0 0 40px rgba(0,0,0,0.08);
+  }
+
+  /* HEADER */
+  .header {
+    background: #0071CE;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .walmart-logo-text {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+  }
+
+  .walmart-spark {
+    font-size: 28px;
+  }
+
+  /* REWARD BANNER */
+  .reward-banner {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 28px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reward-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,194,32,0.06) 0%, transparent 60%);
+    animation: shimmer 4s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { transform: translateX(-10%) translateY(-10%); }
+    50% { transform: translateX(10%) translateY(10%); }
+  }
+
+  .reward-banner h1 {
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .reward-amount {
+    font-size: 56px;
+    font-weight: 800;
+    color: #FFC220;
+    line-height: 1;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 20px rgba(255,194,32,0.3);
+  }
+
+  .reward-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* CTA BUTTON */
+  .cta-section {
+    padding: 24px 20px 8px;
+    text-align: center;
+  }
+
+  .cta-button {
+    display: block;
+    width: 100%;
+    padding: 18px 24px;
+    background: #FFC220;
+    color: #1a1a1a;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(255,194,32,0.35);
+  }
+
+  .cta-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255,194,32,0.45);
+    background: #ffcc44;
+  }
+
+  .cta-button:active {
+    transform: translateY(0);
+  }
+
+  .limited-text {
+    font-size: 12px;
+    color: #888;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  /* STEPS */
+  .steps-section {
+    padding: 28px 20px;
+  }
+
+  .steps-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-number {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    background: #0071CE;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .step-content h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 3px;
+  }
+
+  .step-content p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+  }
+
+  /* TRUST BADGES */
+  .trust-section {
+    padding: 0 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .trust-badge {
+    background: #f7f9fc;
+    border: 1px solid #e8edf2;
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .trust-badge .icon {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .trust-badge .label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #444;
+  }
+
+  /* BOTTOM CTA */
+  .bottom-cta {
+    padding: 8px 20px 16px;
+    text-align: center;
+  }
+
+  .cta-button-blue {
+    display: block;
+    width: 100%;
+    padding: 16px 24px;
+    background: #0071CE;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0,113,206,0.3);
+  }
+
+  .cta-button-blue:hover {
+    background: #005fa3;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0,113,206,0.4);
+  }
+
+  /* FAQ */
+  .faq-section {
+    padding: 24px 20px 40px;
+    background: #f7f9fc;
+  }
+
+  .faq-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .faq-item {
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+
+  .faq-question::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+    color: #0071CE;
+    transition: transform 0.2s ease;
+  }
+
+  .faq-item.open .faq-question::after {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    display: none;
+    padding: 0 16px 14px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .faq-item.open .faq-answer {
+    display: block;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    background: #f7f9fc;
+    border-top: 1px solid #eee;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 420px) {
+    .page-wrapper {
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="walmart-spark">✦</span>
+    <span class="walmart-logo-text">Walmart</span>
+    <span class="walmart-spark">✦</span>
+  </div>
+
+  <!-- REWARD BANNER -->
+  <div class="reward-banner">
+    <h1>Shopping Rewards</h1>
+    <div class="reward-amount">$700</div>
+    <p class="reward-sub">Complete your registration to claim</p>
+  </div>
+
+  <!-- TOP CTA -->
+  <div class="cta-section">
+    <a href="https://trksy.org/aff_c?offer_id=1157&aff_id=23543&source=wal%20deals" class="cta-button">Claim My Reward →</a>
+    <p class="limited-text">Limited spots available — March 2026</p>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps-section">
+    <h2 class="steps-title">How It Works</h2>
+
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h3>Click "Claim My Reward"</h3>
+        <p>Tap the button above to start your registration</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h3>Enter Your Basic Info</h3>
+        <p>Just your name and email — takes 30 seconds</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h3>Complete 3–5 Sponsored Deals</h3>
+        <p>Quick free deals from brands — no purchase needed</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h3>Get Your Walmart Reward</h3>
+        <p>Up to $700 in Walmart shopping rewards sent to you</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BADGES -->
+  <div class="trust-section">
+    <div class="trust-badge">
+      <div class="icon">🔒</div>
+      <div class="label">100% Secure</div>
+    </div>
+    <div class="trust-badge">
+      <div class="icon">⏱️</div>
+      <div class="label">Takes 10 Min</div>
+    </div>
+    <div class="trust-badge">
+      <div class="icon">💰</div>
+      <div class="label">$0 Cost</div>
+    </div>
+    <div class="trust-badge">
+      <div class="icon">✅</div>
+      <div class="label">Verified Offer</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM CTA -->
+  <div class="bottom-cta">
+    <a href="https://trksy.org/aff_c?offer_id=1157&aff_id=23543&source=wal%20deals" class="cta-button-blue">Get My $700 Walmart Reward</a>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Is this really free?</div>
+      <div class="faq-answer">Yes — you complete a few free sponsored deals from partner brands. No credit card or payment required at any step.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">How long does it take?</div>
+      <div class="faq-answer">Most people finish in about 10 minutes. You just need to complete 3–5 quick deals and you're done.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">What can I use the reward on?</div>
+      <div class="faq-answer">Your Walmart shopping reward can be used on groceries, electronics, household items — anything Walmart carries.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Is this available in my state?</div>
+      <div class="faq-answer">This offer is available to US residents in all 50 states. You just need a valid email address to get started.</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    This is a sponsored rewards offer. This site is not affiliated with or endorsed by Walmart Inc. Reward amounts vary based on participation.
+  </div>
+
+</div>
+
+</body>
+</html>
